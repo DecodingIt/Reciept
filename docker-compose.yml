@@ -1,0 +1,15 @@
+services:
+  id-scanner:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - OUTPUT_PATH=/app/data 
+    volumes:
+
+      - ./data:/app/data
+
+      - hf_cache:/root/.cache/huggingface
+
+volumes:
+  hf_cache:

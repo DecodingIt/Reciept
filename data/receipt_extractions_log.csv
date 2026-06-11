@@ -1,0 +1,125 @@
+﻿Scan ID,Timestamp,Filename,Raw OCR,Store Name,Store Address,Invoice Number,Tax Number,Reference Number,Client Name,Sales Person,Branch,Date,Time,Cashier,Payment Method,Currency,Mobile,CR Number,Subtotal,Tax,Discount,Total,Items,Products Purchased
+cfde1239-f6e3-42ca-b584-1eda2851a3d0,2026-05-19T12:40:16.011224,WhatsApp Image 2026-05-06 at 9.53.27 AM 999.jpeg,"{
+  ""store_name"": ""ثانية - القادسية"",
+  ""store_address"": null,
+  ""invoice_number"": ""000062"",
+  ""tax_number"": null,
+  ""reference_number"": ""000212931"",
+  ""client_name"": null,
+  ""sales_person"": null,
+  ""branch"": ""القادسية"",
+  ""date"": ""2047-11-18"",
+  ""time"": ""20:47"",
+  ""cashier"": ""01908"",
+  ""payment_method"": null,
+  ""currency"": ""SR"",
+  ""mobile"": null,
+  ""cr_number"": null,
+  ""subtotal"": 53.91,
+  ""tax"": 8.09,
+  ""discount"": null,
+  ""total"": 62.00,
+  ""items"": [
+    {
+      ""description"": ""بدلة ولادي عسكري 34"",
+      ""quantity"": 1,
+      ""unit_price"": 62.00,
+      ""tax_rate"": null,
+      ""tax_amount"": null,
+      ""total"": 62.00
+    }
+  ]
+}",ثانية - القادسية,N/A,000062,N/A,000212931,N/A,N/A,القادسية,2047-11-18,20:47,01908,N/A,SR,N/A,N/A,53.91,8.09,N/A,62.0,"[{""description"": ""بدلة ولادي عسكري 34"", ""quantity"": 1, ""unit_price"": 62.0, ""tax_rate"": null, ""tax_amount"": null, ""total"": 62.0}]","[""بدلة ولادي عسكري 34""]"
+fec0b04f-4e42-4ff8-8181-719895600fb7,2026-05-19T12:53:10.440612,WhatsApp Image 2026-05-06 at 9.53.27 AM 999.jpeg,"{
+  ""store_name"": ""سانية - القادسية"",
+  ""store_address"": null,
+  ""invoice_number"": ""000062"",
+  ""tax_number"": null,
+  ""reference_number"": ""000212931"",
+  ""client_name"": null,
+  ""sales_person"": null,
+  ""branch"": ""القادسية"",
+  ""date"": ""2047-11-18"",
+  ""time"": ""20:47"",
+  ""cashier"": ""01908"",
+  ""payment_method"": null,
+  ""currency"": ""SR"",
+  ""mobile"": null,
+  ""cr_number"": ""55240"",
+  ""subtotal"": 53.91,
+  ""tax"": 8.09,
+  ""discount"": null,
+  ""total"": 62.00,
+  ""items"": [
+    {
+      ""description"": ""بدلة ولادي عسكري CR-55240"",
+      ""quantity"": 1,
+      ""unit_price"": 62.00,
+      ""tax_rate"": null,
+      ""tax_amount"": null,
+      ""total"": 62.00
+    }
+  ]
+}",سانية - القادسية,N/A,000062,N/A,000212931,N/A,N/A,القادسية,2047-11-18,20:47,01908,N/A,SR,N/A,55240,53.91,8.09,N/A,62.0,"[{""description"": ""بدلة ولادي عسكري CR-55240"", ""quantity"": 1, ""unit_price"": 62.0, ""tax_rate"": null, ""tax_amount"": null, ""total"": 62.0}]","[""بدلة ولادي عسكري CR-55240""]"
+3c9fe6c8-3675-4a39-b933-f58203cfa57b,2026-05-19T12:59:32.717878,WhatsApp Image 2026-05-06 at 9.53.27 AM 999.jpeg,"{
+  ""store_name"": ""سانية - القادسية"",
+  ""store_address"": null,
+  ""invoice_number"": ""622605203172"",
+  ""tax_number"": null,
+  ""reference_number"": ""000212931"",
+  ""client_name"": null,
+  ""sales_person"": null,
+  ""branch"": ""القادسية"",
+  ""date"": ""2047-11-18"",
+  ""time"": ""20:47"",
+  ""cashier"": ""01908"",
+  ""payment_method"": null,
+  ""currency"": ""SAR"",
+  ""mobile"": null,
+  ""cr_number"": ""55240"",
+  ""subtotal"": 53.91,
+  ""tax"": 8.09,
+  ""discount"": null,
+  ""total"": 62.00,
+  ""items"": [
+    {
+      ""description"": ""بدلة ولادي عسكري"",
+      ""quantity"": 1,
+      ""unit_price"": 62.00,
+      ""tax_rate"": null,
+      ""tax_amount"": null,
+      ""total"": 62.00
+    }
+  ]
+}",سانية - القادسية,N/A,622605203172,N/A,000212931,N/A,N/A,القادسية,2047-11-18,20:47,01908,N/A,SAR,N/A,55240,53.91,8.09,N/A,62.0,"[{""description"": ""بدلة ولادي عسكري"", ""quantity"": 1, ""unit_price"": 62.0, ""tax_rate"": null, ""tax_amount"": null, ""total"": 62.0}]","[""بدلة ولادي عسكري""]"
+395f0f70-7a65-4120-9dda-26db72d98d91,2026-05-19T13:06:00.385512,WhatsApp Image 2026-05-06 at 9.53.27 AM 999.jpeg,"{
+  ""store_name"": ""سانية - القادسية"",
+  ""store_address"": null,
+  ""invoice_number"": ""622605203172"",
+  ""tax_number"": null,
+  ""reference_number"": null,
+  ""client_name"": null,
+  ""sales_person"": null,
+  ""branch"": ""القادسية"",
+  ""date"": ""2047-11-18"",
+  ""time"": ""20:47"",
+  ""cashier"": ""01908"",
+  ""payment_method"": null,
+  ""currency"": ""SR"",
+  ""mobile"": null,
+  ""cr_number"": ""55240"",
+  ""subtotal"": 53.91,
+  ""tax"": 8.09,
+  ""discount"": null,
+  ""total"": 62.00,
+  ""items"": [
+    {
+      ""description"": ""بدلة ولادي عسكري"",
+      ""quantity"": 1,
+      ""unit_price"": 62.00,
+      ""tax_rate"": null,
+      ""tax_amount"": null,
+      ""total"": 62.00
+    }
+  ]
+}",سانية - القادسية,N/A,622605203172,N/A,N/A,N/A,N/A,القادسية,2047-11-18,20:47,01908,N/A,SR,N/A,55240,53.91,8.09,N/A,62.0,"[{""description"": ""بدلة ولادي عسكري"", ""quantity"": 1, ""unit_price"": 62.0, ""tax_rate"": null, ""tax_amount"": null, ""total"": 62.0}]","[""بدلة ولادي عسكري""]"
