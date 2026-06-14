@@ -4,7 +4,8 @@ import logging
 from io import BytesIO
 from datetime import datetime
 
-from fastapi import APIRouter, File, UploadFile, HTTPException, Depends
+from fastapi import APIRouter, File, UploadFile, HTTPException, Depends, Response
+from typing import Annotated, List, Optional
 from PIL import Image
 
 from api.dependencies import get_gemini_client, get_image_processor, GeminiClient
@@ -276,6 +277,145 @@ async def extract_receipt(
         "onnx_preprocessing":   onnx_applied,   # handy for debugging / auditing
         "preprocessed_images":  saved_preprocessed_paths if onnx_applied else None,
     }
+
+
+@router.post(
+    "/extract-batch/",
+    openapi_extra={
+        "requestBody": {
+            "content": {
+                "multipart/form-data": {
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "files": {
+                                "type": "array",
+                                "items": {"type": "string", "format": "binary"},
+                                "description": "Upload 1–20 receipt images or PDFs at once.",
+                            }
+                        },
+                        "required": ["files"],
+                    },
+                    "encoding": {"files": {"style": "form", "explode": True}},
+                }
+            },
+            "required": True,
+        }
+    },
+)
+async def extract_receipt_batch(
+    files: List[UploadFile] = File(...),
+    client: GeminiClient = Depends(get_gemini_client),
+    processor: ImageProcessor | None = Depends(get_image_processor),
+):
+    
+    MAX_FILES = 20
+    if not files:
+        raise HTTPException(status_code=400, detail="No files were uploaded.")
+    if len(files) > MAX_FILES:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Too many files: received {len(files)}, maximum allowed is {MAX_FILES}.",
+        )
+
+    async def _process_one(file: UploadFile) -> dict:
+        content_type = file.content_type or ""
+        filename = file.filename or ""
+
+        if not (_is_pdf(content_type, filename) or _is_image(content_type)):
+            return {
+                "status": "error",
+                "filename": filename,
+                "error": (
+                    f"Unsupported file type '{content_type}'. "
+                    "Accepted formats: JPEG, PNG, WebP, TIFF, BMP, PDF."
+                ),
+            }
+
+        try:
+            file_bytes = await file.read()
+
+            # 1. Decode to page images (+ thermal detection/correction)
+            page_images, onnx_flags = await _images_from_upload(
+                file_bytes, content_type, filename, client, processor
+            )
+
+            onnx_applied = any(onnx_flags)
+            if onnx_applied:
+                logger.info(f"[Batch] ONNX perspective correction applied to '{filename}'.")
+
+            # 2. OCR every page
+            page_texts = await client.extract_text(
+                page_images, system_prompt=OCR_SYSTEM_PROMPT
+            )
+            if not page_texts:
+                raise ValueError("No OCR results returned from model.")
+
+            # 3. Merge multi-page text
+            combined_raw = "\n\n--- PAGE BREAK ---\n\n".join(
+                t for t in page_texts if t
+            )
+            if not combined_raw.strip():
+                raise ValueError("Model returned no text from the uploaded file.")
+
+            # 4. Parse structured fields
+            raw_ocr, extracted_data = parse_receipt_data(combined_raw)
+
+            # 5. Persist to CSV
+            scan_id = str(uuid.uuid4())
+            current_time = datetime.now().isoformat()
+            save_status = await asyncio.to_thread(
+                save_to_csv, scan_id, current_time, filename, raw_ocr, extracted_data
+            )
+
+            # 6. Optionally save preprocessed images
+            saved_preprocessed_paths = []
+            if onnx_applied:
+                try:
+                    import os
+                    for idx, (img, applied) in enumerate(zip(page_images, onnx_flags)):
+                        if applied:
+                            preprocessed_filename = f"preprocessed_{scan_id}_page_{idx + 1}.jpg"
+                            preprocessed_path = os.path.join(OUTPUT_PATH, preprocessed_filename)
+                            await asyncio.to_thread(img.save, preprocessed_path, "JPEG")
+                            saved_preprocessed_paths.append(preprocessed_filename)
+                            logger.info(f"Saved preprocessed image to {preprocessed_path}")
+                except Exception as save_err:
+                    logger.error(f"Failed to save preprocessed image for '{filename}': {save_err}")
+
+            return {
+                "status":               "success",
+                "scan_id":              scan_id,
+                "filename":             filename,
+                "raw_ocr":              raw_ocr,
+                "extracted_data":       extracted_data,
+                "timestamp":            current_time,
+                "csv_save_status":      save_status,
+                "onnx_preprocessing":   onnx_applied,
+                "preprocessed_images":  saved_preprocessed_paths if onnx_applied else None,
+            }
+
+        except Exception as e:
+            logger.error(f"[Batch] Failed to process '{filename}': {e}")
+            return {
+                "status":   "error",
+                "filename": filename,
+                "error":    str(e),
+            }
+
+    # Run all files concurrently
+    results = await asyncio.gather(*(_process_one(f) for f in files))
+
+    successful = sum(1 for r in results if r["status"] == "success")
+    failed     = len(results) - successful
+
+    return {
+        "total":      len(results),
+        "successful": successful,
+        "failed":     failed,
+        "results":    list(results),
+    }
+
 
 
 @router.get("/records/")
